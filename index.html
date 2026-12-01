@@ -127,9 +127,45 @@
   .profile { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; }
   @media (max-width: 900px) { .profile { grid-template-columns: 1fr; } }
   .id-card { padding: 34px; position: relative; overflow: hidden; }
-  .id-card .cover { position: absolute; inset: 0 0 auto 0; height: 120px; background: linear-gradient(120deg, var(--brand), var(--brand-2) 55%, color-mix(in srgb, var(--accent) 70%, var(--brand-2))); }
-  .id-card .cover::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(color-mix(in srgb, #fff 22%, transparent) 1.2px, transparent 1.3px); background-size: 16px 16px; opacity: .5; }
-  .avatar-row { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 46px; flex-wrap: wrap; }
+  .id-card .cover { position: absolute; inset: 0 0 auto 0; height: 178px; overflow: hidden; background: var(--brand); }
+  .id-card .cover img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+  .id-card .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, color-mix(in srgb, #0f5b52 88%, transparent) 0%, color-mix(in srgb, #0f5b52 45%, transparent) 45%, rgba(15,91,82,.05) 100%); }
+  .cover-cap { position: absolute; left: 34px; top: 26px; z-index: 1; color: #fff; font: 600 13px/1.4 Inter, sans-serif; letter-spacing: .4px; display: flex; align-items: center; gap: 8px; text-shadow: 0 1px 8px rgba(0,0,0,.25); }
+  .cover-cap svg.i { width: 16px; height: 16px; }
+  .avatar-row { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 100px; flex-wrap: wrap; }
+
+  /* ---------- Areas of expertise (photo cards) ---------- */
+  .areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 900px) { .areas { grid-template-columns: 1fr; } }
+  .area { position: relative; border-radius: 24px; overflow: hidden; min-height: 460px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; box-shadow: var(--shadow-lg); isolation: isolate; text-align: left; border: 0; padding: 0; cursor: pointer; background: #222; }
+  @media (max-width: 900px) { .area { min-height: 400px; } }
+  .area img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1.2s var(--ease); }
+  .area::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,0) 20%, rgba(8,18,16,.55) 52%, rgba(8,18,16,.92) 100%); }
+  .area:hover img, .area:focus-visible img { transform: scale(1.06); }
+  .area .a-body { padding: 26px; }
+  .area .a-tag { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.16); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.25); margin-bottom: 12px; }
+  .area .a-tag i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .area h3 { font: 650 28px/1.1 Fraunces, Georgia, serif; margin: 0 0 6px; letter-spacing: -.3px; }
+  .area .a-where { font-size: 14px; opacity: .85; margin: 0 0 14px; }
+  .area ul { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 7px; font-size: 14.5px; }
+  .area li { display: flex; gap: 9px; align-items: flex-start; }
+  .area li svg.i { width: 17px; height: 17px; margin-top: 2px; color: #7fe0cf; }
+  .area .a-cta { display: inline-flex; align-items: center; gap: 8px; font: 600 14.5px/1 Inter, sans-serif; padding: 11px 16px; border-radius: 999px; background: #fff; color: #10201d; border: 0; cursor: pointer; transition: gap .25s var(--ease); }
+  .area:hover .a-cta { gap: 12px; }
+  .area .a-count { position: absolute; top: 20px; right: 20px; text-align: right; font-size: 12px; font-weight: 600; opacity: .95; background: rgba(0,0,0,.28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 8px 12px; border-radius: 14px; line-height: 1.25; }
+  .area .a-count b { display: block; font: 650 22px/1 Fraunces, serif; }
+
+  /* ---------- Matcher photo ---------- */
+  .m-photo { position: relative; border-radius: 16px; overflow: hidden; height: 170px; margin-bottom: 18px; background: var(--bg-2); }
+  .m-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .m-photo.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .m-photo .m-cap { position: absolute; left: 12px; bottom: 12px; color: #fff; font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: rgba(0,0,0,.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+
+  /* ---------- Job photos ---------- */
+  .job-grid { display: grid; grid-template-columns: 1fr 260px; gap: 22px; align-items: start; }
+  .job-photo { border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--bg-2); box-shadow: var(--shadow-sm); }
+  .job-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @media (max-width: 760px) { .job-grid { grid-template-columns: 1fr; } .job-photo { order: -1; aspect-ratio: 16 / 9; } }
   .avatar { width: 116px; height: 116px; border-radius: 50%; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: var(--brand-ink); display: grid; place-items: center; font: 650 42px/1 Fraunces, serif; border: 6px solid var(--surface); box-shadow: var(--shadow); position: relative; }
   .avatar .online { position: absolute; right: 6px; bottom: 8px; width: 22px; height: 22px; border-radius: 50%; background: #2fbf71; border: 4px solid var(--surface); }
   .status { display: inline-flex; align-items: center; gap: 8px; background: var(--brand-soft); color: var(--brand); font-weight: 600; font-size: 13.5px; padding: 7px 14px; border-radius: 999px; margin-bottom: 8px; }
@@ -307,7 +343,7 @@
   @media print {
     :root, :root[data-theme="dark"] { --bg: #fff; --surface: #fff; --surface-2: #fff; --ink: #000; --muted: #333; --line: #ddd; --brand: #0f5b52; --jc: #0f5b52; }
     body { font-size: 11pt; padding: 0; } body::before { display: none; }
-    .topbar, .appbar, .toast, .no-print, footer, .quick, .cover, .avatar, .status, .chev, .filters, .seg, .detail, .qr { display: none !important; }
+    #areas, .m-photo, .cover-cap, .topbar, .appbar, .toast, .no-print, footer, .quick, .cover, .avatar, .status, .chev, .filters, .seg, .detail, .qr { display: none !important; }
     .reveal { opacity: 1; transform: none; }
     .card { box-shadow: none !important; border: 0; }
     .hero { padding: 0; } .id-card { padding: 0; } .avatar-row { margin: 0; }
@@ -377,7 +413,10 @@
   <section class="hero" id="top" aria-labelledby="name">
     <div class="wrap profile">
       <article class="card id-card reveal">
-        <div class="cover" aria-hidden="true"></div>
+        <div class="cover" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1765896387387-0538bc9f997e?auto=format&fit=crop&w=1200&h=420&q=75" srcset="https://images.unsplash.com/photo-1765896387387-0538bc9f997e?auto=format&fit=crop&w=800&h=300&q=75 800w, https://images.unsplash.com/photo-1765896387387-0538bc9f997e?auto=format&fit=crop&w=1600&h=560&q=70 1600w" sizes="(max-width: 900px) 100vw, 640px" alt="" fetchpriority="high">
+        </div>
+        <span class="cover-cap"><svg class="i"><use href="#i-heart"/></svg>Care · Safety · Dedication</span>
         <div class="avatar-row">
           <div class="avatar" aria-hidden="true">ZA<span class="online"></span></div>
           <span class="status"><span class="dot" aria-hidden="true"></span> Open to work · Chicago area</span>
@@ -409,6 +448,16 @@
           <div class="values"><span>Patient</span><span>Hard-working</span><span>Reliable</span><span>Safety-minded</span><span>Team player</span></div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ AREAS ============ -->
+  <section class="block" id="areas" aria-labelledby="areas-title">
+    <div class="wrap">
+      <p class="eyebrow">Areas of experience</p>
+      <h2 id="areas-title">Three fields, one dependable worker</h2>
+      <p class="sub">Healthcare, childcare and manufacturing. Tap an area to see how I fit that kind of job.</p>
+      <div class="areas" id="areaCards"></div>
     </div>
   </section>
 
@@ -557,7 +606,7 @@
 <footer>
   <div class="wrap">
     <span>© <span id="yr">2026</span> Zabdy Arce · Chicago, Illinois</span>
-    <span>Certified Nursing Assistant</span>
+    <span>Area photos from <a href="https://unsplash.com/?utm_source=zabdy_profile&amp;utm_medium=referral">Unsplash</a> (they show the kind of work, not Zabdy)</span>
   </div>
 </footer>
 
@@ -579,24 +628,39 @@
   var EMAIL = ["michizab15", "gmail.com"].join("@"); // assembled so simple scrapers miss it
   var SITE = "https://zabdy-arce.onrender.com/";
 
+  // Photos: Unsplash (free license). Hotlinked from Unsplash's image CDN.
+  var IMG = function (id, w, h) { return "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=" + w + "&h=" + h + "&q=75"; };
+  var imgTag = function (id, w, h, alt, extra) {
+    return '<img src="' + IMG(id, w, h) + '" srcset="' + IMG(id, w, h) + " 1x, " + IMG(id, w * 2, h * 2) + ' 2x" width="' + w + '" height="' + h + '" alt="' + alt + '" loading="lazy" decoding="async"' + (extra || "") + ">";
+  };
+
   var CATS = {
-    health: { label: "Healthcare", icon: "i-heart" },
-    child:  { label: "Childcare", icon: "i-child" },
-    prod:   { label: "Manufacturing", icon: "i-factory" }
+    health: { label: "Healthcare", icon: "i-heart", color: "var(--c-health)", where: "The Carlton · CNA",
+              photo: "1631815590058-860e4f83c1e8", alt: "A healthcare worker checking a patient's blood pressure",
+              points: ["Daily living care for patients", "Vital signs, recorded and reported", "Infection control every shift"] },
+    child:  { label: "Childcare", icon: "i-child", color: "var(--c-child)", where: "Day Dream · Daycare",
+              photo: "1578349035260-9f3d4042f1f7", alt: "Young children playing with toy cars on a play mat",
+              points: ["Keeping children safe all day", "Activities, games and routines", "Meals, naps and hygiene help"] },
+    prod:   { label: "Manufacturing", icon: "i-factory", color: "var(--c-prod)", where: "Corporation Industry · Fabric",
+              photo: "1673201229733-69d19c5c4a87", alt: "Hands guiding fabric through an industrial sewing machine",
+              points: ["Running cutting and sewing machines", "Checking products for defects", "Meeting daily targets safely"] }
   };
 
   var JOBS = [
     { id: "carlton", cat: "health", title: "Certified Nursing Assistant (CNA)", org: "The Carlton", years: "2019 – 2020", place: "Chicago, IL",
+      photo: "1773227055624-07b515ba87c5", alt: "A caregiver helping an older woman who uses a walker",
       duties: ["Assisted patients with daily living activities, including bathing, dressing, grooming, eating, and mobility.",
                "Measured and recorded vital signs and reported changes in patient condition to nurses.",
                "Kept rooms clean, safe, and organized, following infection control procedures.",
                "Gave patients and families compassionate, respectful support."] },
     { id: "fabric", cat: "prod", title: "Production Worker, Fabric Industry", org: "Corporation Industry", years: "2019 – 2020", place: "Chicago, IL",
+      photo: "1758270804188-8ca0b6d254bc", alt: "Industrial textile looms with a large roll of white fabric",
       duties: ["Operated machinery to cut, sew, or process fabric to quality standards.",
                "Inspected materials and finished products for defects.",
                "Met daily production targets while following safety rules.",
                "Worked with team members to keep the line running smoothly."] },
     { id: "daydream", cat: "child", title: "Daycare Worker", org: "Day Dream", years: "2018 – 2019", place: "Chicago, IL",
+      photo: "1587323655395-b1c77a12c89a", alt: "An adult and a child coloring together at a small table",
       duties: ["Supervised and cared for children, keeping them safe at all times.",
                "Led age-appropriate activities, games, and learning routines.",
                "Helped with meals, naps, diapering, and hygiene routines.",
@@ -685,10 +749,10 @@
         '<span><h3 class="job-title">' + esc(j.title) + '</h3><span class="job-sub"><span>' + esc(j.org) + '</span><span class="yrs">' + j.years + '</span><span>' + esc(j.place) + '</span></span></span>' +
         '<span class="chev" aria-hidden="true">' + icon("i-chev") + '</span>' +
       '</button>' +
-      '<div class="job-body" id="jb-' + j.id + '"><div><div class="job-inner">' +
+      '<div class="job-body" id="jb-' + j.id + '"><div><div class="job-inner"><div class="job-grid"><div>' +
         '<ul class="duties">' + j.duties.map(function (d) { return "<li>" + icon("i-check") + "<span>" + esc(d) + "</span></li>"; }).join("") + '</ul>' +
         '<div class="used">' + skillsForJob(j.id).map(function (s) { return "<span>" + esc(s.name) + "</span>"; }).join("") + '</div>' +
-      '</div></div></div></div></article>';
+      '</div><div class="job-photo no-print">' + imgTag(j.photo, 520, 390, esc(j.alt)) + '</div></div></div></div></div></div></article>';
   }).join("");
   $$(".job-head", tl).forEach(function (h) {
     h.addEventListener("click", function () { h.setAttribute("aria-expanded", h.getAttribute("aria-expanded") !== "true"); });
@@ -747,7 +811,10 @@
     $$("[data-role]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.role === role); });
     var jobs = JOBS.filter(function (j) { return r.cats.indexOf(j.cat) > -1; });
     var skills = SKILLS.filter(function (s) { return s.jobs.some(function (id) { return jobs.some(function (j) { return j.id === id; }); }); });
-    out.innerHTML = '<div class="pitch fade"><h3>' + esc(r.title) + '</h3><p>' + esc(r.text) + '</p>' +
+    var photo = role === "all"
+      ? '<div class="m-photo trio">' + ["health", "child", "prod"].map(function (c) { return imgTag(CATS[c].photo, 300, 340, esc(CATS[c].alt)); }).join("") + '</div>'
+      : '<div class="m-photo">' + imgTag(CATS[role].photo, 760, 340, esc(CATS[role].alt)) + '<span class="m-cap">' + esc(CATS[role].where) + '</span></div>';
+    out.innerHTML = '<div class="pitch fade">' + photo + '<h3>' + esc(r.title) + '</h3><p>' + esc(r.text) + '</p>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary btn-sm" href="#contact" data-pick="' + role + '">' + icon("i-send") + 'Contact Zabdy</a>' +
       '<a class="btn btn-ghost btn-sm" href="#experience">' + icon("i-brief") + 'See the jobs</a></div></div>' +
       '<div class="fit fade">' +
@@ -765,6 +832,23 @@
   }
   $$("[data-role]").forEach(function (b) { b.addEventListener("click", function () { setRole(b.dataset.role); }); });
   setRole("all");
+
+  /* ---------- Area photo cards ---------- */
+  $("#areaCards").innerHTML = ["health", "child", "prod"].map(function (c) {
+    var a = CATS[c];
+    var nSkills = SKILLS.filter(function (s) { return s.jobs.some(function (id) { return jobById(id).cat === c; }); }).length;
+    return '<article class="area reveal" data-area="' + c + '">' +
+      imgTag(a.photo, 640, 820, esc(a.alt)) +
+      '<span class="a-count"><b>' + nSkills + '</b>skills</span>' +
+      '<div class="a-body"><span class="a-tag"><i style="background:' + a.color + '"></i>' + a.label + '</span>' +
+      '<h3>' + esc({ health: "Patient care", child: "Child care", prod: "Production" }[c]) + '</h3>' +
+      '<p class="a-where">' + esc(a.where) + '</p>' +
+      '<ul>' + a.points.map(function (p) { return "<li>" + icon("i-check") + "<span>" + esc(p) + "</span></li>"; }).join("") + '</ul>' +
+      '<button type="button" class="a-cta" aria-label="See how Zabdy fits ' + a.label.toLowerCase() + ' jobs">See my fit ' + icon("i-chev").replace('class="i"', 'class="i" style="transform:rotate(-90deg);width:16px;height:16px"') + '</button></div></article>';
+  }).join("");
+  $$("[data-area]").forEach(function (card) {
+    card.addEventListener("click", function () { setRole(card.dataset.area); $("#match").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  });
 
   /* ---------- Composer ---------- */
   $("#composer").addEventListener("submit", function (e) {
