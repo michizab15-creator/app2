@@ -792,13 +792,17 @@
   var navLinks = $$("[data-nav]");
   var sections = ["top", "match", "experience", "skills", "contact"].map(function (id) { return document.getElementById(id); });
   function setActive(id) { navLinks.forEach(function (a) { a.classList.toggle("active", a.dataset.nav === id); }); }
-  if ("IntersectionObserver" in window) {
-    var so = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) setActive(e.target.id === "credentials" ? "skills" : e.target.id); });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    sections.concat([document.getElementById("credentials")]).forEach(function (s) { so.observe(s); });
+  var ticking = false;
+  function updateActive() {
+    ticking = false;
+    var line = innerHeight * 0.4, cur = "top";
+    sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) cur = s.id; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = "contact";
+    setActive(cur);
   }
-  setActive("top");
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(updateActive); } }, { passive: true });
+  window.addEventListener("resize", updateActive);
+  updateActive();
 
   /* ---------- Reveal on scroll ---------- */
   var els = $$(".reveal");
